@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "apex-crm-github": {
+      "command": "node",
+      "args": ["D:\\work\\qoder演示\\qoder\\qoder-crm-demo\\.qoder\\mcp\\github-issues-mcp.js"],
+      "env": {
+        "GITHUB_REPO": "REPLACE_WITH_OWNER/qoder-crm-demo",
+        "GITHUB_TOKEN": "REPLACE_WITH_FINE_GRAINED_PAT"
+      }
+    }
+  }
+}

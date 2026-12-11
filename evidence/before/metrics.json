@@ -1,0 +1,68 @@
+{
+  "capturedAt": "2026-12-11T03:22:02.003Z",
+  "phase": "before",
+  "desktop": {
+    "viewportWidth": 1280,
+    "viewportHeight": 800,
+    "clientWidth": 1280,
+    "scrollWidth": 1280,
+    "overflowPx": 0,
+    "hasHorizontalOverflow": false,
+    "customerRows": 10,
+    "hasExportButton": false,
+    "exportButtonRect": null,
+    "toolbarRect": {
+      "x": 83,
+      "y": 239,
+      "w": 1114,
+      "h": 38,
+      "right": 1197
+    },
+    "tableCardRect": {
+      "x": 83,
+      "y": 293,
+      "w": 1114,
+      "h": 644,
+      "right": 1197
+    },
+    "tableRect": {
+      "x": 84,
+      "y": 294,
+      "w": 1112,
+      "h": 642,
+      "right": 1196
+    }
+  },
+  "mobile": {
+    "viewportWidth": 919,
+    "viewportHeight": 1990,
+    "clientWidth": 375,
+    "scrollWidth": 919,
+    "overflowPx": 544,
+    "hasHorizontalOverflow": true,
+    "customerRows": 10,
+    "hasExportButton": false,
+    "exportButtonRect": null,
+    "toolbarRect": {
+      "x": 43,
+      "y": 405,
+      "w": 720,
+      "h": 38,
+      "right": 763
+    },
+    "tableCardRect": {
+      "x": 43,
+      "y": 459,
+      "w": 289,
+      "h": 644,
+      "right": 332
+    },
+    "tableRect": {
+      "x": 44,
+      "y": 460,
+      "w": 875,
+      "h": 642,
+      "right": 919
+    }
+  }
+}

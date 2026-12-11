@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexCRM v1.0｜企業客戶管理系統</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">CRM</span>
+        <div>
+          <h1>ApexCRM 客戶管理系統</h1>
+          <p class="subtitle">既有系統基線 v1.0 · Qoder TTT Track A 示範環境</p>
+        </div>
+      </div>
+
+      <div class="role-box">
+        <label for="role-select">當前角色</label>
+        <select id="role-select" aria-label="切換操作角色">
+          <option value="admin">管理員 (Admin)</option>
+          <option value="sales">業務員 (Sales)</option>
+          <option value="viewer">唯讀訪客 (Viewer)</option>
+        </select>
+        <span id="role-pill" class="role-pill role-admin">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="客戶關鍵指標">
+      <article class="kpi-card">
+        <span class="kpi-label">符合條件客戶</span>
+        <strong id="kpi-total" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">活躍客戶數</span>
+        <strong id="kpi-active" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">VIP 高價值客戶</span>
+        <strong id="kpi-vip" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">年合約總額 (NT$)</span>
+        <strong id="kpi-value" class="kpi-value">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar" id="crm-toolbar">
+        <div class="toolbar-filters">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜尋客戶編號、公司名稱、聯絡人或負責人…"
+            aria-label="搜尋客戶"
+          />
+          <select id="status-filter" aria-label="狀態篩選">
+            <option value="全部">全部狀態</option>
+            <option value="活躍">活躍</option>
+            <option value="跟進中">跟進中</option>
+            <option value="已流失">已流失</option>
+          </select>
+          <select id="tier-filter" aria-label="等級篩選">
+            <option value="全部">全部等級</option>
+            <option value="VIP">VIP</option>
+            <option value="企業">企業</option>
+            <option value="標準">標準</option>
+          </select>
+          <button id="reset-btn" type="button" class="btn btn-secondary">重設篩選</button>
+        </div>
+        <div class="toolbar-actions" id="toolbar-actions">
+          <span class="version-tag">v1.0 基線</span>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="table-card" id="table-card">
+        <table class="customer-table" id="customer-table">
+          <thead>
+            <tr>
+              <th>編號</th>
+              <th>公司名稱</th>
+              <th>聯絡人</th>
+              <th>等級</th>
+              <th>狀態</th>
+              <th>負責業務</th>
+              <th class="num">年合約額</th>
+              <th>最後聯繫</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="customer-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="detail-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">客戶詳情</h2>
+        <button id="modal-close" type="button" class="btn btn-secondary">關閉</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./customers-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

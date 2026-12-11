@@ -1,0 +1,18 @@
+[
+  {
+    "number": 1,
+    "code": "REQ-001",
+    "title": "[REQ-001] 新增客戶列表 CSV 導出功能（含角色權限控制）",
+    "state": "open",
+    "labels": ["enhancement", "REQ-001", "track-a"],
+    "body": "## 業務背景\n業務與管理團隊需要將目前篩選後的客戶列表導出為 CSV 檔案供週會與報表使用，同時避免唯讀訪客任意下載企業客戶名單。\n\n## 驗收標準 (Acceptance Criteria)\n- [ ] **AC1 權限控制**：僅 `admin` 與 `sales` 角色允許導出 CSV；`viewer` 角色呼叫 API 須回傳 `403 Forbidden`，前端點擊或切換至 `viewer` 時須顯示明確無權限提示（不得靜默失敗或僅靠隱藏按鈕繞過）。\n- [ ] **AC2 CSV 格式與中文相容**：產出標準 RFC 4180 CSV（包含逗號、雙引號或換行之欄位如備註須正確雙引號轉義），且開頭包含 UTF-8 BOM (`\\uFEFF`) 確保 Excel 開啟中文不亂碼。\n- [ ] **AC3 篩選連動**：導出內容須與目前搜尋關鍵字、狀態篩選、等級篩選結果一致。\n- [ ] **AC4 雙端可用**：後端提供 `GET /api/customers/export`（支援 `role` query 或 `x-user-role` header 及篩選參數），前端工具列新增「導出 CSV」按鈕（在 GitHub Pages 靜態模式下亦能依角色權限前端生成下載）。\n- [ ] **AC5 自動化測試與證據**：補齊單元與 API 正反例測試（含 `viewer` 403、逗號轉義、UTF-8 BOM），並附上桌面端 Before/After 紅框截圖與驗收摘要，保留人工審批合併。"
+  },
+  {
+    "number": 2,
+    "code": "BUG-002",
+    "title": "[BUG-002] 修復手機端（375px）客戶列表與工具列 UI 水平溢出缺陷",
+    "state": "open",
+    "labels": ["bug", "BUG-002", "ui", "track-a"],
+    "body": "## 缺陷描述\n業務人員在手機端（視窗寬度 375px）檢視 ApexCRM 客戶列表時，工具列與客戶表格因固定最小寬度且缺乏響應式折行／滾動容器，導致整個頁面嚴重水平溢出（實測 `scrollWidth > 800px`），右側欄位與操作按鈕被擠出可視範圍。\n\n## 復現步驟\n1. 開啟 ApexCRM 首頁，將瀏覽器視窗調整為 `375x812`。\n2. 觀察頂部導覽列、篩選工具列與客戶表格，頁面出現整頁橫向捲軸且右側內容超出視窗。\n\n## 驗收標準 (Acceptance Criteria)\n- [ ] **AC1 無整頁水平溢出**：在 `375x812` 視窗下，`document.documentElement.scrollWidth <= document.documentElement.clientWidth`（`<= 375`）。\n- [ ] **AC2 行動端響應式佈局**：頂部標題與角色切換、KPI 卡片（改為 2 欄或單欄）、篩選工具列在手機端自動換行堆疊，不重疊不裁切。\n- [ ] **AC3 表格可安全瀏覽**：客戶表格外層 `.table-card` 支援容器內橫向捲動（`overflow-x: auto`）或行動端卡片化，所有欄位與「檢視詳情」按鈕皆可正常操作。\n- [ ] **AC4 桌面端不回歸**：`1280x800` 桌面端排版維持既有清爽佈局。\n- [ ] **AC5 自動化檢測與截圖證據**：通過 `npm run test:ui` 並產出 `375px` Before/After 紅框對比圖回填工單，保留人工審批。"
+  }
+]
